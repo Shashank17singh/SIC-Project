@@ -98,7 +98,14 @@
     }
 
     process(landmarks, aspect, now) {
-      if (!landmarks) return { poseDetected: false, angles: {}, feedback: [] };
+      if (!landmarks) {
+        const result = { poseDetected: false, angles: {}, feedback: [] };
+        if (this.spec.hold_target_angle !== null) {
+          this.hold.update(this.spec, {}, now);
+          result.holdSeconds = this.hold.current(now);
+        }
+        return result;
+      }
 
       const scale = aspect / TUNED_ASPECT;
       const point = (index) => {

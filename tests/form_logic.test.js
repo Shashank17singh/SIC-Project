@@ -114,6 +114,26 @@ describe("FormAnalyzer", () => {
     assert.equal(result.poseDetected, false);
   });
 
+  it("pauses the hold while the person is out of frame", () => {
+    const spec = {
+      angles: [{ name: "body_line", point_a: 0, vertex: 1, point_c: 2 }],
+      rep_stage: null,
+      hold_target_angle: "body_line",
+      hold_min_ok: 160,
+      hold_max_ok: 180,
+      form_checks: [],
+    };
+    const frame = [point(0, 0), point(0, 0.5), point(0, 1)];
+    const analyzer = new FormAnalyzer(spec);
+
+    analyzer.process(frame, aspect, 0);
+    assert.equal(analyzer.process(frame, aspect, 1).holdSeconds, 1);
+    assert.equal(analyzer.process(undefined, aspect, 2).holdSeconds, 1);
+    assert.equal(analyzer.process(undefined, aspect, 10).holdSeconds, 1);
+    assert.equal(analyzer.process(frame, aspect, 11).holdSeconds, 1);
+    assert.equal(analyzer.process(frame, aspect, 12).holdSeconds, 2);
+  });
+
   it("counts a squat from landmarks", () => {
     const analyzer = new FormAnalyzer(specs.squat.LEFT);
     let result;
