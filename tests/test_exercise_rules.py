@@ -4,6 +4,7 @@ angle logic itself runs in the browser and is tested in form_logic.test.js.
 Run with: pytest tests/
 """
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ from src.camera_page import build_config, build_page
 from src.exercise_rules import EXERCISES, build_squat_spec
 from src.pose_utils import Landmark
 
-FIXTURE = Path(__file__).parent / "fixtures" / "specs.json"
+FIXTURE = Path(__file__).parent / "fixtures" / "specs.json.gz"
 
 
 def test_every_offered_exercise_has_rules():
@@ -42,7 +43,7 @@ def test_config_serializes_landmarks_as_plain_numbers():
 
 
 def test_javascript_tests_use_the_current_rules():
-    specs = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    specs = json.loads(gzip.decompress(FIXTURE.read_bytes()))
     assert specs == json.loads(json.dumps(build_config(EXERCISE_LABELS)["specs"]))
 
 
