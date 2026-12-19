@@ -5,11 +5,12 @@
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
+const { gunzipSync } = require("node:zlib");
 const { describe, it } = require("node:test");
 
 const { FormAnalyzer, HoldTimer, RepCounter, calculateAngle, visibleEnough } = require("../src/web/form_logic.js");
 
-const specs = JSON.parse(readFileSync(path.join(__dirname, "fixtures", "specs.json"), "utf8"));
+const specs = JSON.parse(gunzipSync(readFileSync(path.join(__dirname, "fixtures", "specs.json.gz"))));
 const point = (x, y, visibility = 1) => ({ x, y, visibility });
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} is not ${expected}`);
 
