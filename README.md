@@ -7,9 +7,15 @@ Real-time exercise form feedback using in-browser pose estimation, counts reps, 
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The [exercise rules](src/exercise_rules.py) implement **5 exercise types**: squat, bicep curl, plank, push-up and lunge. Browser-side pose processing avoids uploading camera frames.
+- **Automated validation:** 7 Python tests and 20 browser-logic tests passed ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/SIC-Project/actions/runs/50376152467), commit `a1cc9c0`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** Rule/unit tests are not a validation of clinical accuracy or measured frame rate; no labelled pose dataset, clinical trial or end-to-end latency benchmark was found.
+
 ## Overview
 
-AI-Based Physiotherapy Posture Checker provides instantaneous biomechanical form analysis for physical rehabilitation and strength exercises. Using client-side MediaPipe pose landmark estimation running entirely in the browser, the application converts 33 skeletal coordinates into geometric joint angles (knee, hip, elbow, and shoulder). 
+AI-Based Physiotherapy Posture Checker provides rule-based biomechanical form feedback for exercise practice. Using client-side MediaPipe pose landmark estimation running entirely in the browser, the application converts 33 skeletal coordinates into geometric joint angles (knee, hip, elbow, and shoulder). 
 
 Each angle stream is evaluated through a deterministic exercise rules engine: finite state machines track repetition cycles (squats and push-ups) and threshold checks detect common form deviations (forward lean, elbow flares, and hip sagging) in real time without sending camera streams to remote servers.
 
@@ -79,7 +85,7 @@ Canvas overlay rendering skeleton + live repetition metrics + form alert panel
 | **Repetition Counting** | 2-state finite state machine per exercise driven by primary joint angles (e.g. knee flexion for squats) |
 | **Shallow-Rep Detection** | Tracks minimum inflection angle reached during the eccentric phase to flag incomplete range of motion |
 | **Real-Time Biomechanical Alerts** | Identifies posture compensations (forward torso lean, elbow flaring, hip drop) as visual overlays |
-| **Direct Hardware Video Stream** | High-definition (up to 720p) video rendered directly on client canvases with zero server round-trip latency |
+| **Direct Hardware Video Stream** | High-definition (up to 720p) video rendered directly on client canvases without uploading video to the server |
 | **Client-Side Privacy** | Full MediaPipe computer vision inference executes on-device; video frames are never transmitted externally |
 | **Isolated Testable Geometry** | Angle calculations and finite state machines are decoupled from UI elements and verified via automated test suites |
 
