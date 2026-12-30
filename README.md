@@ -4,10 +4,10 @@
 
 **Real-time exercise form feedback using client-side MediaPipe pose estimation, rep counting, shallow-rep flags, and biomechanical rules**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge&logo=google&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Rules%20Engine-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Browser%20Pose-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-33%20Landmarks-0097A7?style=for-the-badge&logo=google&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
 </div>
 
