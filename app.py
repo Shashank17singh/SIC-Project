@@ -10,6 +10,12 @@ import streamlit as st
 from src.camera_page import build_page
 
 st.set_page_config(page_title="AI Physiotherapy Posture Checker", layout="wide")
+st.html("""
+<style>
+[data-testid="stMainBlockContainer"] { padding-top: 3.75rem; padding-bottom: 1rem; }
+[data-testid="stMainBlockContainer"] h1 { padding-top: 0.5rem; }
+</style>
+""")
 
 EXERCISE_LABELS = {
     "squat": "Squat",
